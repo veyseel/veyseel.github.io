@@ -17,4 +17,29 @@ document.querySelector('#share').onclick=async()=>{
 let es=document.documentElement.lang==='es',out=document.querySelector('output'),url=location.href;
 if(!location.protocol.startsWith('http')){out.textContent=es?'Disponible al publicar la web':'Available once published';return}
 try{if(navigator.share)return await navigator.share({url,title:document.title});await navigator.clipboard.writeText(url);out.textContent=es?'Enlace copiado':'Link copied'}catch(e){if(e.name!=='AbortError'){let i=document.querySelector('input');i.hidden=false;i.value=url;i.select()}}}
+</script>
+<style>
+#viewer{margin:auto;border:0;padding:0;width:min(100%,900px);max-width:100%;height:100dvh;max-height:100%;background:#eef3f0}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:#002c1ccc}
+body:has(#viewer[open]){overflow:hidden}
+#viewer div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#004c2b;color:white;font:bold 14px Arial}
+#viewer button{background:white;color:#004c2b;min-height:44px}
+#viewer iframe{border:0;width:100%;flex:1;min-height:0}
+</style>
+<dialog id="viewer" aria-labelledby="profile"><div><button type="button" autofocus></button><a download></a></div><iframe></iframe></dialog>
+<script>
+const viewer=document.querySelector('#viewer'), frame=viewer.querySelector('iframe'), home=viewer.querySelector('button'), downloadProfile=viewer.querySelector('a');
+document.querySelector('#profile').onclick=e=>{
+ e.preventDefault();
+ const es=document.documentElement.lang==='es';
+ home.textContent=es?'← Volver al inicio':'← Back to home';
+ downloadProfile.textContent=es?'Descargar PDF':'Download PDF';
+ downloadProfile.download=es?'Perfil-Alsco-ES.pdf':'Profile-Alsco-EN.pdf';
+ frame.title=e.currentTarget.innerText;
+ frame.src=downloadProfile.href=e.currentTarget.href;
+ viewer.showModal();
+};
+home.onclick=()=>viewer.close();
+viewer.onclose=()=>{frame.removeAttribute('src');window.scrollTo(0,0)};
 </script></html>
