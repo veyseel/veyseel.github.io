@@ -85,6 +85,30 @@ function language(l){
  document.documentElement.lang=l;document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.textContent.toLowerCase()==l);b.setAttribute('aria-pressed',b.classList.contains('active'))})}
 language(navigator.language.startsWith('en')?'en':'es')
 document.querySelector('#contact').href=URL.createObjectURL(new Blob([['BEGIN:VCARD','VERSION:3.0','N:Valle González;Veyseel;;;','FN:Veyseel Valle González','EMAIL:veyseelvalle@gmail.com','URL:https://veyseel.github.io/','END:VCARD',''].join('\r\n')],{type:'text/vcard;charset=utf-8'}))
+</script><style>
+#viewer{margin:auto;border:0;padding:0;width:min(100%,900px);max-width:100%;height:100dvh;max-height:100%;background:#eef3f8}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:#00264ccc}
+body:has(#viewer[open]){overflow:hidden}
+#viewer div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#003b71;color:white;font:bold 14px Arial}
+#viewer button{background:white;color:#003b71;border:0;border-radius:30px;padding:7px 13px;font:bold 15px Arial;min-height:44px}
+#viewer iframe{border:0;width:100%;flex:1;min-height:0}
+</style>
+<dialog id="viewer" aria-labelledby="resume"><div><button type="button" autofocus></button><a download></a></div><iframe></iframe></dialog>
+<script>
+const viewer=document.querySelector('#viewer'), frame=viewer.querySelector('iframe'), home=viewer.querySelector('button'), downloadProfile=viewer.querySelector('a');
+document.querySelector('#resume').onclick=e=>{
+ e.preventDefault();
+ const es=document.documentElement.lang==='es';
+ home.textContent=es?'← Volver al inicio':'← Back to home';
+ downloadProfile.textContent=es?'Descargar PDF':'Download PDF';
+ downloadProfile.download=es?'CV-Veyseel-ES.pdf':'Resume-Veyseel-EN.pdf';
+ frame.title=e.currentTarget.innerText;
+ frame.src=downloadProfile.href=e.currentTarget.href;
+ viewer.showModal();
+};
+home.onclick=()=>viewer.close();
+viewer.onclose=()=>{frame.removeAttribute('src');window.scrollTo(0,0)};
 </script></html>
 <!--Copyright © 2010 by Dharma Type.
 
