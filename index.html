@@ -23,14 +23,14 @@ a:hover,button:hover{filter:brightness(1.16);text-decoration:underline}
 #contact{box-shadow:none;clip-path:none}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);color:#003b71;background:white;margin:-12px 0 0}
 .actions>*{padding:10px 0;text-align:center}
-.actions #share{appearance:none;border:0;border-top:1px solid #cedeea;background:none;color:inherit;font:inherit}
+.actions #share{appearance:none;border-radius:0;border:0;border-top:1px solid #cedeea;background:none;color:inherit;font:inherit}
 .actions a,.actions #share{font-size:clamp(13px,3.65vw,15px);font-weight:600}
 .actions>:not(:nth-child(3n+1)){border-left:1px solid #cedeea}
 .actions>:nth-child(n+4){border-top:1px solid #cedeea}
 .actions i{color:inherit;background:none;box-shadow:none;height:34px;margin-bottom:4px}
 .actions svg{width:27px;height:27px}
 #work h2{scroll-margin-top:16px}
-main#top{min-height:100vh;min-height:100lvh;padding-bottom:24px}
+main#top{min-height:calc(100vh + 64px);min-height:calc(100lvh + 64px);padding-bottom:24px}
 .location{display:flex;align-items:center;gap:12px;color:#003b71;font-size:14px;font-weight:600;letter-spacing:.03em}
 .location::before,.location::after{content:"";height:1px;background:#cedeea;flex:1}
 .location svg{margin-right:-6px}
