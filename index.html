@@ -19,17 +19,21 @@ header div{color:white;font-weight:500}
 article{color:#254565;border-color:#cbdce8}
 a:hover,button:hover{filter:brightness(1.16);text-decoration:underline}
 .hero{transform:scale(1.045)}main{min-height:auto;justify-content:flex-start;gap:26px}header{margin:0 -18px;border-radius:0 0 22px 22px;padding-bottom:24px}nav{margin:0 -18px -26px;background:#003b71;color:white;padding:12px 18px}nav div{border-color:#ffffff99}.active{background:white;color:#003b71}header{border-radius:0;box-shadow:none;margin-bottom:-26px}.save{position:relative;color:#002d56;background:#12e3ce;border-radius:15px}#contact{box-shadow:0 0 0 24px #003b71;clip-path:inset(-24px -18px)}.save[download$=".pdf"]{margin:12px 0 0;box-shadow:none;clip-path:none}#work{padding-top:0}#work>div[lang]>h2:first-child{margin-top:20px}
-#profileTools{background:#003b71;margin:0 -18px;padding:0 18px 20px;border-radius:0 0 24px 24px;display:grid;gap:11px}
+#profileTools{background:#003b71;margin:0 -18px;padding:0 18px 20px;border-radius:0;display:grid;gap:11px}
 #contact{box-shadow:none;clip-path:none}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);color:#003b71;background:white;margin:-12px 0 0}
 .actions>*{padding:10px 0;text-align:center}
-.actions #share{appearance:none;border:0;background:none;color:inherit;font:inherit}
+.actions #share{appearance:none;border:0;border-top:1px solid #cedeea;background:none;color:inherit;font:inherit}
 .actions a,.actions #share{font-size:clamp(13px,3.65vw,15px);font-weight:600}
 .actions>:not(:nth-child(3n+1)){border-left:1px solid #cedeea}
 .actions>:nth-child(n+4){border-top:1px solid #cedeea}
 .actions i{color:inherit;background:none;box-shadow:none;height:34px;margin-bottom:4px}
 .actions svg{width:27px;height:27px}
 #work h2{scroll-margin-top:16px}
+main#top{min-height:100vh;min-height:100lvh;padding-bottom:24px}
+.location{display:flex;align-items:center;gap:12px;color:#003b71;font-size:14px;font-weight:600;letter-spacing:.03em}
+.location::before,.location::after{content:"";height:1px;background:#cedeea;flex:1}
+.location svg{margin-right:-6px}
 #feedback{color:#003b71;text-align:center}#feedback:empty{display:none}
 </style>
 <main id="top"><nav>veyseel.github.io<div><button class="active" onclick="language('es')">ES</button><button onclick="language('en')">EN</button></div></nav>
@@ -48,7 +52,8 @@ a:hover,button:hover{filter:brightness(1.16);text-decoration:underline}
 <button type="button" id="share"><i><svg aria-hidden="true" width="21" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v12h16V10h-2"/></svg></i><span lang="es">Compartir</span><span lang="en">Share</span></button>
 <a href="#work"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 13v3"/></svg></i><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
 <a id="skillsLink" href="#skills-es"><i><svg viewBox="0 0 24 24"><path d="M21 6.5a6 6 0 0 1-7.7 7.3L6 21.1a2.2 2.2 0 0 1-3.1-3.1l7.3-7.3A6 6 0 0 1 17.5 3L14 6.5 17.5 10Z"/></svg></i><span lang="es">Habilidades</span><span lang="en">Skills</span></a>
-</div><div role="status" id="feedback"></div></main>
+</div><div role="status" id="feedback"></div>
+<div class="location"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Miami, FL</div></main>
 <section id="work">
 <div lang="es"><h2>Experiencia</h2>
 <article><b>Alsco Uniforms · Miami</b>Mantenimiento de lavadoras y secadoras Ellis, equipos JENSEN y transportadores. Fabricación de bandas y soporte de redes.</article>
