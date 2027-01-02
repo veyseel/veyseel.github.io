@@ -24,6 +24,7 @@ try{if(navigator.share)return await navigator.share({url,title:document.title});
 #viewer::backdrop{background:#002c1ccc}
 body:has(#viewer[open]){overflow:hidden}
 #viewer div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#004c2b;color:white;font:bold 14px Arial}
+#viewer a[download]{color:#fff}
 #viewer button{background:white;color:#004c2b;min-height:44px}
 :root,#viewer{color-scheme:only light}
 #viewer iframe[hidden],#viewer section[hidden]{display:none}
